@@ -1,0 +1,42 @@
+RewriteEngine On
+RewriteBase /
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# clean-securelogin-urls: public URLs are /securelogin/... (files stay in portal/)
+RewriteCond %{THE_REQUEST} \s/+portal/(?:login\.php)?(?:\?[^\s]*)?\s [NC]
+RewriteRule ^portal/(?:login\.php)?$ /securelogin/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+portal/index\.php(?:\?[^\s]*)?\s [NC]
+RewriteRule ^portal/index\.php$ /securelogin/dashboard [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+portal/(register|setup|admin|invoice|logout|verify|settings)\.php(?:\?[^\s]*)?\s [NC]
+RewriteRule ^portal/(register|setup|admin|invoice|logout|verify|settings)\.php$ /securelogin/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+portal/style\.css(?:\?[^\s]*)?\s [NC]
+RewriteRule ^portal/style\.css$ /securelogin/style.css [R=301,L]
+RewriteRule ^portal/(?:config|lib)\.php$ - [F,L]
+RewriteRule ^portal/data(?:/|$) - [F,L]
+RewriteRule ^securelogin$ /securelogin/ [R=301,L]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^securelogin/(register|setup|dashboard|admin|invoice|logout|verify|settings)/$ /securelogin/$1 [R=301,L]
+RewriteRule ^securelogin/?$ portal/login.php [L,QSA]
+RewriteRule ^securelogin/dashboard$ portal/index.php [L,QSA]
+RewriteRule ^securelogin/(register|setup|admin|invoice|logout|verify|settings)$ portal/$1.php [L,QSA]
+RewriteCond %{THE_REQUEST} \s/+portal/google\.php(?:\?[^\s]*)?\s [NC]
+RewriteRule ^portal/google\.php$ /securelogin/google [R=301,L]
+RewriteRule ^securelogin/google/callback$ portal/google.php [L,QSA]
+RewriteRule ^securelogin/google$ portal/google.php [L,QSA]
+RewriteRule ^securelogin/style\.css$ portal/style.css [L]
+# /clean-securelogin-urls
+DirectoryIndex index.html
+ErrorDocument 404 /
+# security-pkg
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>
+# /security-pkg
