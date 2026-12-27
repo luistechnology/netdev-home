@@ -1,0 +1,35 @@
+DirectoryIndex index.php
+RewriteEngine On
+RewriteBase /
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# clean-urls: /securelogin/ login, /dashboard, /settings, /api, /track (files stay *.php internally)
+RewriteCond %{THE_REQUEST} \s/+login\.php(?:\?[^\s]*)?\s [NC]
+RewriteRule ^login\.php$ /securelogin/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(?:index\.php)?(?:\?[^\s]*)?\s [NC]
+RewriteCond %{REQUEST_URI} ^/(?:index\.php)?$
+RewriteRule ^(?:index\.php)?$ /dashboard [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(settings|setup|logout|api)\.php(?:\?[^\s]*)?\s [NC]
+RewriteRule ^(settings|setup|logout|api)\.php$ /$1 [R=301,L]
+RewriteRule ^auth\.php$ - [F,L]
+RewriteRule ^data(?:/|$) - [F,L]
+RewriteRule ^securelogin$ /securelogin/ [R=301,L]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^securelogin/setup/$ /securelogin/setup [R=301,L]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(dashboard|settings|logout|api)/$ /$1 [R=301,L]
+RewriteRule ^securelogin/?$ login.php [L,QSA]
+RewriteRule ^securelogin/setup$ setup.php [L,QSA]
+RewriteRule ^dashboard$ index.php [L,QSA]
+RewriteRule ^settings$ settings.php [L,QSA]
+RewriteRule ^logout$ logout.php [L,QSA]
+RewriteRule ^api$ api.php [L,QSA]
+RewriteRule ^track$ track.php [L,QSA]
+RewriteRule ^setup$ setup.php [L,QSA]
+# /clean-urls
+<FilesMatch "(^\.ht|telemetry\.(sqlite|json)$)">
+  Require all denied
+</FilesMatch>
+Options -Indexes -MultiViews

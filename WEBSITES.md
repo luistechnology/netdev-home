@@ -34,3 +34,25 @@ bowlink.net, flumedominicana.com, redesdelyaque.com, telemetry.bowlink.net.
 - Portal data/ (DB), secrets, tokens, reset scripts are never committed.
 - .htaccess examples in examples/ (reset routes stripped).
 - Always without harm. Build with Art and Purpose.
+
+## 2026-12-26 evening – 2026-12-27
+- AI + human support sections on bowlink.net, flumedominicana.com,
+  redesdelyaque.com (Muse-assisted solutions, human support, ReDIX
+  neutral datacenter investment in DR; no endorsement claim)
+- luiscgonzalez.com migrated WordPress.com -> NAS one-pager
+  (quote, business-labeled LinkedIn/GitHub/X/Instagram cards,
+  Global Connectivity dashboard, Proton + WhatsApp contact);
+  WordPress Personal cancelled and site deleted, domain stays at IONOS
+- Telemetry: Website visits counter (first-party /track beacon on all
+  4 public sites, no cookies, DNT honored, hashed visitor id, no raw IP),
+  day/week/month/year cards, 30-day chart, per-site table, top pages
+- Telemetry site checks: public-IP pinned, then NAS-LAN, then public DNS
+  (HTTPS only), via label shown; fixes hairpin false-down
+- Telemetry route fix: Options -MultiViews (extensionless routes sharing
+  a basename with .php files 404'd from content negotiation)
+- Telemetry v9: dynamic searchable UniFi + UISP dashboard (global search,
+  online/offline chips, filters, CSV export, all UISP devices/sites)
+- Certifications/expertise sections on bowlink.net + flumedominicana.com
+  as team credentials; footers © 2010–2026 bowLink,
+  © 2024–2026 Flume Dominicana (DGII registered 25/06/2024)
+- LinkedIn verified linkedin.com/in/lcgonzalez
